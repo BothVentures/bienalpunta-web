@@ -1344,6 +1344,8 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 
 
 .ways-hero{ display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.ways-hero.is-even > .cta{ flex: 0 0 var(--ways-w); max-width: 100%; justify-content: center; text-align: center; }
 .cta--line{ background: transparent; color: var(--acid); }
 .cta--line:hover, .cta--line:focus-visible{ background: var(--acid); color: var(--void); }
 
@@ -3394,6 +3396,17 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   
   $("heroWays").innerHTML = V.ways.map((w, i) =>
     `<a class="cta${i ? " cta--line" : ""}" href="#${w.id}">${esc(V.heroWays[i])}</a>`).join("");
+  
+  const hw = $("heroWays");
+  const fitWays = () => {
+    hw.classList.remove("is-even");
+    const w = Math.max(...[...hw.children].map((e) => e.getBoundingClientRect().width));
+    if (w > 0) { hw.style.setProperty("--ways-w", Math.ceil(w) + "px"); hw.classList.add("is-even"); }
+  };
+  let fitT = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitWays); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWays);
+  fitWays();
   $("ways").innerHTML = V.ways.map((w) => {
     let act;
     if (w.id === "sponsor") act =
