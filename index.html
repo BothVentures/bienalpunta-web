@@ -1450,6 +1450,10 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 
 .days-w{ margin-top: clamp(1.4rem, 3vw, 2.2rem); }
 
+.baj-a{ display: block; font-family: var(--disp); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+.baj-b{ display: block; font-family: var(--tema); font-style: italic; font-weight: 400; font-size: 1.22em;
+  line-height: 1.05; letter-spacing: -.01em; }
+
 @media (min-width: 901px){ #rooms{ min-height: 22rem; } }
 .days-h, .days-n{ margin: 0; font-family: var(--mono); font-weight: 600; font-size: var(--t-micro); letter-spacing: .16em;
   text-transform: uppercase; color: var(--acid); }
@@ -2107,7 +2111,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
         autoria: "Both_Ventures"
       },
 
-      v063: {"fecha": "5–6 March 2027", "piePie": "5–6 March 2027 · Punta del Este, Uruguay · Every two years", "ways": [{"id": "sponsor", "role": "sponsor", "n": "01", "k": "Sponsors", "t": "Become a sponsor", "d": "Five tiers, from Founding to Supporting, across the Forum, the Summit, the Dinner and the Closing Reception. Founding and Principal partners each host a private Partner House for the weekend: a base for their team and their own meetings.", "deck": "Request the deck", "write": "Write to the team"}, {"id": "speak", "role": "speaker", "n": "02", "k": "Speakers", "t": "Apply to speak", "d": "We are looking for central bankers and regulators, allocators of capital, and the founders and operators who build the rails. Tell us which block you would speak to: Stablecoins & Payments, RWA & Tokenization or Agentic Finance & Commerce.", "write": "Apply to speak"}, {"id": "attend", "role": "public", "n": "03", "k": "Attendees", "t": "Attend", "d": "Tickets are not on sale yet. Leave your email and we will write to you when they open."}], "heroWays": ["Become a sponsor", "Apply to speak", "Attend"], "writeH": "Or write to the team", "tix": {"k": "Tickets", "t": "Get notified when tickets open.", "ph": "Your email", "btn": "Notify me", "sending": "Sending", "ok": "Done. We will write to <b></b> when tickets open.", "note": "One email when tickets open. Nothing else unless you ask for it.", "err": "Check the email address.", "fail": "It did not go through. Try again, or write to info@bienalpunta.com."}, "deck": {"h": "The Bienal deck", "d": "Leave your work email and the deck opens. The team follows up with tiers and terms.", "email": "Work email", "org": "Organization", "opt": "· optional", "btn": "Open the deck", "sending": "Opening", "ok": "Thank you. The deck is ready.", "open": "Open the deck", "note": "We use your email to send you the deck and to follow up about partnership. <a href=\"/privacy/\">Privacy policy</a>.", "close": "Close", "fail": "It did not go through. Try again, or write to info@bienalpunta.com."}, "diasH": "The weekend", "dias": [{"d": "Thu 4", "items": [["Arrivals", ""], ["Arrival After Office", ""]]}, {"d": "Fri 5", "items": [["The Forum", "MACA"], ["Poolside Exchange", ""], ["The Dinner", "Casa Manantial"]]}, {"d": "Sat 6", "items": [["The Summit", "MACA"], ["Sunset Session", ""], ["The Closing Reception", "Casa Manantial"]]}], "diasNota": "The Partner Houses are open Thursday to Sunday. Times to be announced.", "privacy": "Privacy & legal notice"},
+      v063: {"fecha": "5–6 March 2027", "piePie": "5–6 March 2027 · Punta del Este, Uruguay", "baj": {"a": "The next", "b": "architecture of money."}, "ways": [{"id": "sponsor", "role": "sponsor", "n": "01", "k": "Sponsors", "t": "Become a sponsor", "d": "Five tiers, from Founding to Supporting, across the Forum, the Summit, the Dinner and the Closing Reception. Founding and Principal partners each host a private Partner House for the weekend: a base for their team and their own meetings.", "deck": "Request the deck", "write": "Write to the team"}, {"id": "speak", "role": "speaker", "n": "02", "k": "Speakers", "t": "Apply to speak", "d": "We are looking for central bankers and regulators, allocators of capital, and the founders and operators who build the rails. Tell us which block you would speak to: Stablecoins & Payments, RWA & Tokenization or Agentic Finance & Commerce.", "write": "Apply to speak"}, {"id": "attend", "role": "public", "n": "03", "k": "Attendees", "t": "Attend", "d": "Tickets are not on sale yet. Leave your email and we will write to you when they open."}], "heroWays": ["Become a sponsor", "Apply to speak", "Attend"], "writeH": "Or write to the team", "tix": {"k": "Tickets", "t": "Get notified when tickets open.", "ph": "Your email", "btn": "Notify me", "sending": "Sending", "ok": "Done. We will write to <b></b> when tickets open.", "note": "One email when tickets open. Nothing else unless you ask for it.", "err": "Check the email address.", "fail": "It did not go through. Try again, or write to info@bienalpunta.com."}, "deck": {"h": "The Bienal deck", "d": "Leave your work email and the deck opens. The team follows up with tiers and terms.", "email": "Work email", "org": "Organization", "opt": "· optional", "btn": "Open the deck", "sending": "Opening", "ok": "Thank you. The deck is ready.", "open": "Open the deck", "note": "We use your email to send you the deck and to follow up about partnership. <a href=\"/privacy/\">Privacy policy</a>.", "close": "Close", "fail": "It did not go through. Try again, or write to info@bienalpunta.com."}, "diasH": "The weekend", "dias": [{"d": "Thu 4", "items": [["Arrivals", ""], ["Arrival After Office", ""]]}, {"d": "Fri 5", "items": [["The Forum", "MACA"], ["Poolside Exchange", ""], ["The Dinner", "Casa Manantial"]]}, {"d": "Sat 6", "items": [["The Summit", "MACA"], ["Sunset Session", ""], ["The Closing Reception", "Casa Manantial"]]}], "diasNota": "The Partner Houses are open Thursday to Sunday. Times to be announced.", "privacy": "Privacy & legal notice"},
       
       ui: {
         indice: "Index",
@@ -2598,7 +2602,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   $("heroEyebrow").textContent = C.lockup.en.pie;
   
   $("heroEjes").textContent = ["Capital", "Rules", "Infrastructure"].join(" · ");
-  $("heroBaj").textContent = C.lockup.en.bajada + ".";
+  $("heroBaj").innerHTML = `<span class="baj-a">${L.v063.baj.a}</span> <em class="baj-b">${L.v063.baj.b}</em>`;
   $("heroProm").textContent = L.ui.promesa;
   $("heroCoord").textContent = C.coordenada;
   $("barPie").textContent = C.lockup.en.pie;
@@ -2793,7 +2797,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   $("fNTema").textContent  = C.nombre.tema;
   $("fNLugar").textContent = C.nombre.lugar;
   $("fNEd").textContent    = C.nombre.edicion;
-  $("fBaj").textContent = C.lockup.en.bajada;
+  $("fBaj").innerHTML = `<span class="baj-a">${L.v063.baj.a}</span> <em class="baj-b">${L.v063.baj.b}</em>`;
   $("fPie").textContent = L.v063.piePie;
 
   
