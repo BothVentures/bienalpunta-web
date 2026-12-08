@@ -3548,5 +3548,100 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   });
 })();
 </script>
+<style>
+.ck{ position: fixed; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 9999; max-width: 34rem; margin-left: auto;
+  display: grid; gap: .85rem; padding: 1.05rem 1.15rem 1.1rem; background: var(--paper, #F4F1E8); color: var(--void, #12140F);
+  border: var(--hair, 1px) solid var(--void, #12140F); box-shadow: 0 10px 30px rgba(18,20,15,.18);
+  font-family: var(--disp, "Archivo", Arial, sans-serif); font-size: .82rem; font-weight: 500; line-height: 1.5;
+  transform: translateY(0); opacity: 1; transition: transform .35s var(--ease-out, ease), opacity .35s var(--ease-out, ease); }
+.ck[hidden]{ display: none; }
+.ck.ck--in{ transform: translateY(.6rem); opacity: 0; }
+.ck-h{ margin: 0; font-family: var(--mono, monospace); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; opacity: .62; }
+.ck p{ margin: 0; }
+.ck a{ color: inherit; text-underline-offset: .18em; }
+.ck-b{ display: flex; flex-wrap: wrap; gap: .5rem; }
+.ck-b button{ margin: 0; padding: .66em 1.3em; border: var(--hair, 1px) solid var(--void, #12140F); border-radius: 0; cursor: pointer;
+  font-family: var(--mono, monospace); font-size: .62rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  background: transparent; color: var(--void, #12140F); transition: background .2s var(--ease-out, ease), color .2s var(--ease-out, ease); }
+.ck-b .ck-yes{ background: var(--void, #12140F); color: var(--acid, #C8F52D); }
+.ck-b button:hover{ background: var(--void, #12140F); color: var(--acid, #C8F52D); }
+.ck-b button:focus-visible{ outline: 2px solid var(--void, #12140F); outline-offset: 2px; }
+.ck-link{ padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+
+@media (max-width: 600px){
+  .ck{ left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px));
+       gap: .55rem; padding: .75rem .85rem .8rem; font-size: .76rem; line-height: 1.42; }
+  .ck-h{ display: none; }
+  .ck-b{ flex-wrap: nowrap; }
+  .ck-b button{ flex: 1 1 0; min-height: 44px; padding: .55em .6em; }
+}
+@media (prefers-reduced-motion: reduce){ .ck{ transition: none; } }
+</style>
+<div class="ck ck--in" id="ck" role="dialog" aria-live="polite" aria-labelledby="ckH" hidden>
+  <p class="ck-h" id="ckH">Cookies</p>
+  <p>We use cookies to measure visits and how the site is read (Google Analytics). Nothing loads until you accept. <a href="/privacy/#cookies">Privacy policy</a>.</p>
+  <div class="ck-b">
+    <button type="button" class="ck-yes" id="ckYes">Accept</button>
+    <button type="button" id="ckNo">Decline</button>
+  </div>
+</div>
+<script>
+(function () {
+  var ID = "G-ZK21G2NJ1Q", KEY = "bp-consent", loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    document.head.appendChild(s);
+    gtag("js", new Date()); gtag("config", ID);
+  }
+  function grant() {
+    window["ga-disable-" + ID] = false;
+    gtag("consent", "update", { analytics_storage: "granted" });
+    load();
+  }
+  function revoke() {
+    window["ga-disable-" + ID] = true;
+    gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (/^_ga|^_gid|^_gcl/.test(n)) ["", "." + host, host].forEach(function (d) {
+        document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+      });
+    });
+  }
+
+  var box = document.getElementById("ck");
+  function show() { box.hidden = false; requestAnimationFrame(function () { box.classList.remove("ck--in"); }); }
+  function hide() { box.classList.add("ck--in"); setTimeout(function () { box.hidden = true; }, 350); }
+  document.getElementById("ckYes").addEventListener("click", function () { save("granted"); grant(); hide(); });
+  document.getElementById("ckNo").addEventListener("click", function () { var was = read() === "granted"; save("denied"); revoke(); hide(); if (was) location.reload(); });
+
+  var v = read();
+  if (v === "granted") grant(); else if (v !== "denied") show();
+  var ul = document.querySelector("footer .f-cred ul");
+  if (ul) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "ck-link"; b.textContent = "Cookie settings";
+    b.addEventListener("click", show); li.appendChild(b); ul.appendChild(li);
+  }
+  var form = document.querySelector(".apply-form");
+  if (form && window.MutationObserver) new MutationObserver(function () {
+    if (form.dataset.state !== "sent") { if (!form.dataset.state) delete form.dataset.ckSent; return; }
+    if (form.dataset.ckSent) return;
+    form.dataset.ckSent = "1";
+    var r = form.querySelector("input[name=role]:checked");
+    gtag("event", "generate_lead", { form: "contact", role: r ? r.value : "" });
+  }).observe(form, { attributes: true, attributeFilter: ["data-state"] });
+})();
+</script>
+
 </body>
 </html>
