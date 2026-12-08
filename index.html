@@ -2650,8 +2650,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
       .concat(t.notch ? ["dcard--notch"] : []).join(" ");
     
     const right = t.mock ? `<span class="mock">Mock</span>`
-                : t.src  ? `<button class="pill" type="button">Source</button>`
-                : "";
+                                : "";
     let body;
     if (t.k === "bars") {
       const max = Math.max(...t.series.map((s) => s.v));
