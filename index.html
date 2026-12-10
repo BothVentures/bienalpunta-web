@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var L=/^es/i.test(document.documentElement.lang)?"es":"en",s=null;window.BP_LANG=L;try{s=localStorage.getItem("bp-lang")}catch(e){}if(L==="en"&&s==="es"&&/^\/(index\.html)?$/.test(location.pathname))location.replace("/es/"+location.search+location.hash);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;900&family=Handjet:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=Handjet:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#22221c">
 <link rel="canonical" href="https://bienalpunta.com/">
+<link rel="alternate" hreflang="en" href="https://bienalpunta.com/">
+<link rel="alternate" hreflang="es" href="https://bienalpunta.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://bienalpunta.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_419">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bienal Blockchain Punta 2027">
 <meta property="og:url" content="https://bienalpunta.com/">
@@ -1479,6 +1485,81 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 
 
 #apoyo{ border-bottom: 1px solid var(--void); }
+
+
+
+
+.hero{ padding: 0; }
+
+#top{
+  --t-lugar: clamp(38px, min(8.2vw, 12.5svh), 200px);
+  --t-tema:  clamp(46px, min(10.4vw, 15.8svh), 260px);
+  --t-lead:  clamp(.95rem, 1.55vw, max(1.22rem, 1.75svh));
+  --t-body:  max(.93rem, 1.3svh);
+  --t-lbl:   clamp(.58rem, .95vw, max(.68rem, .95svh));
+}
+
+.hero .fields{ width: 100%; max-width: max(var(--sheet), 170svh); margin-inline: auto; }
+
+@media (max-height: 520px) and (orientation: landscape){
+  .hero .fields{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  #top .prom, #top .coord{ display: none; }
+  #top{ --t-lugar: clamp(30px, 12.5svh, 200px); --t-tema: clamp(36px, 15.8svh, 260px); }
+  .hero .stage{ padding-bottom: var(--pad); }
+  .hero .fields{ gap: clamp(1.6rem, 4vw, 2.4rem); }   
+  .boxA, .boxB{ gap: .45rem; }
+  .ways-hero .cta{ padding: .6em .8em; }
+}
+
+
+.bar .lang{
+  pointer-events: auto; position: relative; display: flex; align-items: center; gap: 2px;
+  height: var(--g-h); padding: 5px; border-radius: 999px; flex: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 55%, rgba(255,255,255,.04)),
+    var(--g-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+          backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--g-line);
+  box-shadow: inset 0 1px 0 var(--g-hi), inset 0 -1px 0 rgba(0,0,0,.22), 0 12px 32px -8px rgba(0,0,0,.38);
+  transition: height .28s var(--ease-out);
+}
+.bar[data-shrunk="1"] .lang{ --g-h: 46px; }
+.bar .lang a{
+  display: flex; align-items: center; justify-content: center; height: 100%; min-width: 2.6rem;
+  padding: 0 .75em; border-radius: 999px; text-decoration: none;
+  font-family: var(--mono); font-weight: 600; font-size: .68rem; letter-spacing: .14em;
+  color: var(--g-dim); transition: color .2s var(--ease-out), background-color .2s var(--ease-out);
+}
+.bar .lang a:hover{ color: var(--g-ink); background: rgba(255,255,255,.05); }
+.bar .lang a[aria-current="true"]{
+  color: var(--g-ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.11));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+}
+.bar .lang a:focus-visible{ outline: 2px solid var(--g-ink); outline-offset: -2px; }
+@media (max-width: 400px){ .bar .lang a{ min-width: 2.2rem; padding: 0 .5em; } }
+
+
+.lang-hint{
+  position: absolute; z-index: 5; top: calc(var(--pad) + 64px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .2rem; margin: 0; padding: 4px 4px 4px 14px;
+  max-width: calc(100% - 2 * var(--pad)); border-radius: 999px; pointer-events: auto;
+  background: rgba(18,20,15,.72); color: #FFFFFF; border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  font-family: var(--mono); font-weight: 600; font-size: .66rem; letter-spacing: .08em;
+}
+.lang-hint[hidden]{ display: none; }
+.lang-hint a{ color: inherit; text-underline-offset: .25em; }
+.lang-hint a::after{ content: " \2192"; }
+.lang-hint button{ flex: none; width: 2.2rem; height: 2.2rem; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: inherit; cursor: pointer; font: 400 1.1rem/1 var(--disp); }
+.lang-hint button::before{ content: "\00D7"; }
+.lang-hint button:hover{ background: rgba(255,255,255,.08); }
+
+
+.f-lang a{ color: inherit; text-underline-offset: .18em; }
+.f-lang a[aria-current="true"]{ text-decoration: none; font-weight: 700; }
 </style>
 
 <div class="regmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1501,12 +1582,14 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
       <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </button>
     <div class="panel" id="navPanel"></div>
+    <div class="lang" id="langSel" role="group" aria-label="Language"><a href="/" lang="en" hreflang="en" data-lang="en" aria-current="true">EN</a><a href="/es/" lang="es" hreflang="es" data-lang="es">ES</a></div>
   </div>
 </header>
 
 <main>
 <section class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
+  <p class="lang-hint" id="langHint" hidden><a href="/es/" lang="es" hreflang="es" data-lang="es">Este sitio también está en español</a><button type="button" aria-label="Close"></button></p>
   <div class="stage">
     <div class="fields">
       <div class="boxA" id="boxA">
@@ -1706,6 +1789,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
         <li id="fCredAcc"></li>
         <li id="fAuthor"></li>
         <li><a id="fPriv" href="/privacy/"></a></li>
+        <li class="f-lang"><a href="/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a> · <a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
       </ul>
     </div>
   </div>
@@ -3344,7 +3428,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     const body = {
       role, name: val("name"), org: val("org"), email: val("email"), message: val("message"),
       updates: els.updates.checked, website: els.website.value, t: Date.now() - t0r,
-      lang: document.documentElement.lang || "en", source
+      lang: window.BP_LANG || "en", source
     };
 
     
@@ -3485,7 +3569,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
       box.dataset.state = "sending"; btn.disabled = true; input.disabled = true; btn.textContent = T.sending;
       try {
         const res = await post({ kind: "waitlist", email, website: f.elements.website.value, t: Date.now() - t0,
-                                 lang: document.documentElement.lang || "en", source: source(placement) });
+                                 lang: window.BP_LANG || "en", source: source(placement) });
         if (!res.ok) throw new Error(res.d.error || res.status);
         box.dataset.state = "done";
         st.dataset.tone = "ok"; st.innerHTML = T.ok; st.querySelector("b").textContent = email;
@@ -3535,7 +3619,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     gf.dataset.state = "sending"; $("gateFields").disabled = true; $("gateSend").disabled = true; $("gateSend").textContent = D.sending;
     try {
       const res = await post({ kind: "deck", email, org: gf.elements.org.value.trim(), website: gf.elements.website.value,
-                               t: Date.now() - t0, lang: document.documentElement.lang || "en", source: source("deck") });
+                               t: Date.now() - t0, lang: window.BP_LANG || "en", source: source("deck") });
       if (!res.ok) throw new Error(res.d.error || res.status);
       try { localStorage.setItem(KEY, "1"); } catch (_) {}
       gf.dataset.state = "done";
@@ -3546,6 +3630,27 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
       gst.dataset.tone = "error"; gst.textContent = D.fail;
     }
   });
+})();
+</script>
+<script>
+
+(function () {
+  var L = window.BP_LANG || "en", KEY = "bp-lang";
+  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function got() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-lang]");
+    if (!a) return;
+    put(a.dataset.lang);
+    if (a.dataset.lang === L) { e.preventDefault(); return; }
+    a.href = a.getAttribute("href").split("#")[0] + location.hash;
+  });
+  var hint = document.getElementById("langHint");
+  if (!hint) return;
+  var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  var wantsEs = /^es\b/.test(nav);
+  if (!got() && (L === "en" ? wantsEs : !wantsEs)) hint.hidden = false;
+  hint.querySelector("button").addEventListener("click", function () { put(L); hint.hidden = true; });
 })();
 </script>
 <style>
