@@ -3689,7 +3689,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 </style>
 <div class="ck ck--in" id="ck" role="dialog" aria-live="polite" aria-labelledby="ckH" hidden>
   <p class="ck-h" id="ckH">Cookies</p>
-  <p>We use cookies to measure visits and how the site is read (Google Analytics). Nothing loads until you accept. <a href="/privacy/#cookies">Privacy policy</a>.</p>
+  <p>We use cookies to measure visits and how the site is read (Google Analytics) and the results of our ads (Meta). Nothing loads until you accept. <a href="/privacy/#cookies">Privacy policy</a>.</p>
   <div class="ck-b">
     <button type="button" class="ck-yes" id="ckYes">Accept</button>
     <button type="button" id="ckNo">Decline</button>
@@ -3697,7 +3697,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 </div>
 <script>
 (function () {
-  var ID = "G-ZK21G2NJ1Q", KEY = "bp-consent", loaded = false;
+  var ID = "G-ZK21G2NJ1Q", PX = "1180611718077375", KEY = "bp-consent-2", loaded = false, pxLoaded = false;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
@@ -3711,18 +3711,30 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     document.head.appendChild(s);
     gtag("js", new Date()); gtag("config", ID);
   }
+  function loadPx() {
+    if (!PX || pxLoaded) return; pxLoaded = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PX); fbq("track", "PageView");
+  }
   function grant() {
     window["ga-disable-" + ID] = false;
     gtag("consent", "update", { analytics_storage: "granted" });
     load();
+    if (window.fbq) fbq("consent", "grant");
+    loadPx();
   }
   function revoke() {
     window["ga-disable-" + ID] = true;
     gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+    if (window.fbq) fbq("consent", "revoke");
     var host = location.hostname.replace(/^www\./, "");
     document.cookie.split(";").forEach(function (c) {
       var n = c.split("=")[0].trim();
-      if (/^_ga|^_gid|^_gcl/.test(n)) ["", "." + host, host].forEach(function (d) {
+      if (/^_ga|^_gid|^_gcl|^_fbp|^_fbc/.test(n)) ["", "." + host, host].forEach(function (d) {
         document.cookie = n + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
       });
     });
@@ -3749,6 +3761,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     form.dataset.ckSent = "1";
     var r = form.querySelector("input[name=role]:checked");
     gtag("event", "generate_lead", { form: "contact", role: r ? r.value : "" });
+    if (pxLoaded && window.fbq) fbq("track", "Lead", { content_name: "contact", content_category: r ? r.value : "" });
   }).observe(form, { attributes: true, attributeFilter: ["data-state"] });
 })();
 </script>
