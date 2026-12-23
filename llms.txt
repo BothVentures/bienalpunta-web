@@ -11,3 +11,8 @@
 - [Bienal Blockchain Punta 2027 (English)](https://bienalpunta.com/)
 - [Bienal Blockchain Punta 2027 (Español)](https://bienalpunta.com/es/): Bienal Blockchain Punta 2027. La próxima arquitectura del dinero. Una plataforma institucional independiente que reúne al capital, a quienes hacen la política pública y a quienes diseñan la infraestructura financiera que viene. Cada dos años, en Punta del Este. 5 y 6 de marzo de 2027.
 - [Privacy policy and legal notice](https://bienalpunta.com/privacy/)
+
+## Journal
+
+- [Punta del Este will host the first Bienal Blockchain](https://bienalpunta.com/journal/first-edition/): On March 5 and 6, 2027, Bienal Blockchain Punta brings investors, regulators and the people designing the region's financial infrastructure to Punta del Este, Uruguay.
+- [Punta del Este será sede de la primera Bienal Blockchain](https://bienalpunta.com/es/journal/primera-edicion/): El 5 y 6 de marzo de 2027, la Bienal Blockchain Punta reúne en Punta del Este a inversores, reguladores y a quienes diseñan la infraestructura financiera de la región.
