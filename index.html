@@ -3767,5 +3767,40 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 })();
 </script>
 
+<script>
+
+(function () {
+  var KEY = "VCYqNm";
+  var LISTS = { waitlist: "XnV44U", updates: "W8SWPE" };
+  var URL = "https://a.klaviyo.com/client/subscriptions?company_id=" + KEY;
+  var nativeFetch = window.fetch;
+  if (!nativeFetch) return;
+  function toKlaviyo(b) {
+    var list = b.kind === "waitlist" ? LISTS.waitlist : (b.updates === true ? LISTS.updates : "");
+    if (!list || !b.email || b.website) return;            
+    var s = b.source || {}, props = { idioma: b.lang === "es" ? "es" : "en", origen: b.kind || "contacto" };
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "placement"].forEach(function (k) { if (s[k]) props[k] = s[k]; });
+    if (b.role) props.rol = b.role;
+    var body = { data: { type: "subscription", attributes: {
+      custom_source: "bienalpunta.com · " + (b.kind === "waitlist" ? "lista de espera" : "formulario"),
+      profile: { data: { type: "profile", attributes: { email: b.email, properties: props,
+        subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } } } } } },
+      relationships: { list: { data: { type: "list", id: list } } } } };
+    nativeFetch(URL, { method: "POST", headers: { "Content-Type": "application/vnd.api+json", "revision": "2025-10-15" },
+      body: JSON.stringify(body) }).catch(function () {});
+  }
+  window.fetch = function (u, o) {
+    var p = nativeFetch.apply(this, arguments);
+    try {
+      if (typeof u === "string" && u.indexOf("bienal-web.") > -1 && o && o.method === "POST" && typeof o.body === "string") {
+        var b = JSON.parse(o.body);
+        p.then(function (r) { if (r && r.ok) toKlaviyo(b); }).catch(function () {});
+      }
+    } catch (e) {}
+    return p;
+  };
+})();
+</script>
+
 </body>
 </html>
