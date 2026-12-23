@@ -3005,9 +3005,9 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   const prog = $("prog"), toggle = $("navToggle");
 
   navLinks.innerHTML = SECTIONS.map((x) =>
-    `<a href="#${x.id}" data-sec="${x.id}">${x.t}</a>`).join("");
+    `<a href="#${x.id}" data-sec="${x.id}">${x.t}</a>`).join("") + `<a href="${window.BP_LANG === "es" ? "/es/journal/" : "/journal/"}">Journal</a>`;
   navPanel.innerHTML = PANEL.map((x) =>
-    `<a href="#${x.id}" data-sec="${x.id}"><span class="n">${x.n}</span>${x.t}</a>`).join("");
+    `<a href="#${x.id}" data-sec="${x.id}"><span class="n">${x.n}</span>${x.t}</a>`).join("") + `<a href="${window.BP_LANG === "es" ? "/es/journal/" : "/journal/"}"><span class="n">→</span>Journal</a>`;
 
   toggle.addEventListener("click", () => {
     const open = bar.dataset.open === "1";
