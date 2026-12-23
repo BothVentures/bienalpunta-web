@@ -91,10 +91,10 @@ h1 em{ font-family:var(--serif); font-weight:400; font-size:1.16em; line-height:
 
 .tintas{ position:relative; isolation:isolate; background:var(--white); }
 .tintas::before{ content:""; position:absolute; z-index:-2; inset:0; pointer-events:none; background:
-  radial-gradient(52% min(680px,46%) at 0% 0%,color-mix(in srgb,var(--c-peri) 60%,transparent) 0%,color-mix(in srgb,var(--c-peri) 22%,transparent) 38%,transparent 74%),
-  radial-gradient(46% min(620px,42%) at 100% 0%,color-mix(in srgb,var(--c-tan) 58%,transparent) 0%,color-mix(in srgb,var(--c-tan) 20%,transparent) 40%,transparent 76%),
-  radial-gradient(52% min(620px,42%) at 0% 100%,color-mix(in srgb,var(--c-sage) 58%,transparent) 0%,color-mix(in srgb,var(--c-sage) 20%,transparent) 40%,transparent 76%),
-  radial-gradient(42% min(520px,38%) at 100% 100%,color-mix(in srgb,var(--c-red) 38%,transparent) 0%,color-mix(in srgb,var(--c-red) 13%,transparent) 40%,transparent 74%); }
+  radial-gradient(52% 100% at 0% 0%,color-mix(in srgb,var(--c-peri) 60%,transparent) 0%,color-mix(in srgb,var(--c-peri) 22%,transparent) 38%,transparent 74%) 0 0%/100% min(680px,60%) no-repeat,
+  radial-gradient(46% 100% at 100% 0%,color-mix(in srgb,var(--c-tan) 58%,transparent) 0%,color-mix(in srgb,var(--c-tan) 20%,transparent) 40%,transparent 76%) 0 0%/100% min(620px,56%) no-repeat,
+  radial-gradient(52% 100% at 0% 100%,color-mix(in srgb,var(--c-sage) 58%,transparent) 0%,color-mix(in srgb,var(--c-sage) 20%,transparent) 40%,transparent 76%) 0 100%/100% min(620px,56%) no-repeat,
+  radial-gradient(42% 100% at 100% 100%,color-mix(in srgb,var(--c-red) 38%,transparent) 0%,color-mix(in srgb,var(--c-red) 13%,transparent) 40%,transparent 74%) 0 100%/100% min(520px,50%) no-repeat; }
 .cols{ display:grid; grid-template-columns:15rem minmax(0,46rem); justify-content:space-between; gap:clamp(2rem,5vw,4rem); padding-top:clamp(3rem,7vw,5.4rem); padding-bottom:clamp(4rem,9vw,7rem); }
 .idx{ position:sticky; top:96px; align-self:start; }
 .idx ol{ list-style:none; margin:1rem 0 0; padding:0; border-top:2px solid var(--void); }
