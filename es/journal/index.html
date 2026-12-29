@@ -24,6 +24,7 @@
 <meta name="author" content="Bienal Punta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bienalpunta">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://bienalpunta.com/es/journal/#blog", "name": "Journal", "url": "https://bienalpunta.com/es/journal/", "description": "Notas de la Bienal Blockchain Punta: la edición, la agenda y las preguntas sobre la mesa.", "inLanguage": "es", "publisher": {"@id": "https://bienalpunta.com/#organization"}, "about": {"@id": "https://bienalpunta.com/#event"}, "blogPost": [{"@type": "BlogPosting", "@id": "https://bienalpunta.com/es/journal/primera-edicion/#article", "headline": "Punta del Este será sede de la primera Bienal Blockchain", "url": "https://bienalpunta.com/es/journal/primera-edicion/", "datePublished": "2026-12-23"}]}, {"@type": "Organization", "@id": "https://bienalpunta.com/#organization", "name": "Bienal Punta", "url": "https://bienalpunta.com/", "logo": {"@type": "ImageObject", "url": "https://bienalpunta.com/apple-touch-icon.png"}, "email": "info@bienalpunta.com", "sameAs": ["https://instagram.com/bienalpunta", "https://x.com/bienalpunta"]}, {"@type": "Event", "@id": "https://bienalpunta.com/#event", "name": "Bienal Blockchain Punta 2027", "url": "https://bienalpunta.com/es/", "startDate": "2027-03-05", "endDate": "2027-03-06", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": ["https://bienalpunta.com/og-bienal-punta-2027.jpg"], "location": {"@type": "Place", "name": "MACA — Museo de Arte Contemporáneo Atchugarry", "address": {"@type": "PostalAddress", "streetAddress": "Ruta 104, km 4.5", "addressLocality": "Manantiales", "addressRegion": "Maldonado", "addressCountry": "UY"}}, "organizer": {"@id": "https://bienalpunta.com/#organization"}, "offers": [{"@type": "Offer", "name": "General Pass", "price": "99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://redtickets.uy/tickets/Bienal-Blockchain-Punta-2027/35866/1"}, {"@type": "Offer", "name": "Business Pass", "price": "599", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://redtickets.uy/tickets/Bienal-Blockchain-Punta-2027/35866/2"}]}]}</script>
 <style>
 :root{ --void:#12140F; --paper:#F4F1E8; --white:#FFFFFF; --c-peri:#969DDA; --c-tan:#C6AB7E; --c-red:#E8503F; --c-sage:#9FB185;
   --disp:"Archivo","Helvetica Neue",Arial,sans-serif; --pixel:"Handjet","Archivo",monospace;
@@ -164,17 +165,84 @@ summary::after{ content:"+"; flex:none; font:700 1.7rem/.7 var(--pixel); } detai
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
 @media print{ .bar,.fin,.site-foot,.idx{ display:none; } }
 
-:root{ --sky:url(/assets/84cc37f75ae76c96.jpg); --eye:url(/assets/7d1e55e7e1f1646f.jpg); }</style>
+:root{ --sky:url(/assets/84cc37f75ae76c96.jpg); --eye:url(/assets/7d1e55e7e1f1646f.jpg); --tema:var(--serif); }
+#tickets .tk-hoja{max-width:1180px;margin:0 auto;padding:clamp(16px,2.4vw,28px) clamp(16px,2.8vw,35px) clamp(48px,6vw,76px)}
+#tickets .tk-cab{border-top:2px solid #fff;padding-top:12px;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:baseline;margin-bottom:24px}
+#tickets .tk-cab h2{margin:0;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+#tickets em{font-family:var(--tema);font-weight:400;font-style:italic;font-size:1.34em;letter-spacing:-.01em;text-transform:none}
+#tickets .tk-cab p{margin:0;padding-left:24px;max-width:60ch}
+#tickets .tk-ticket{display:grid;grid-template-columns:38% minmax(0,1fr) 252px;background:var(--paper);color:var(--void);margin:0 0 16px}
+#tickets .tk-banda{--cell:16px;min-height:264px;background-size:cover;clip-path:polygon(0 0,calc(100% - 1*var(--cell)) 0.000%,calc(100% - 1*var(--cell)) 6.250%,calc(100% - 1*var(--cell)) 6.250%,calc(100% - 1*var(--cell)) 12.500%,calc(100% - 1*var(--cell)) 12.500%,calc(100% - 1*var(--cell)) 18.750%,calc(100% - 0*var(--cell)) 18.750%,calc(100% - 0*var(--cell)) 25.000%,calc(100% - 0*var(--cell)) 25.000%,calc(100% - 0*var(--cell)) 31.250%,calc(100% - 1*var(--cell)) 31.250%,calc(100% - 1*var(--cell)) 37.500%,calc(100% - 0*var(--cell)) 37.500%,calc(100% - 0*var(--cell)) 43.750%,calc(100% - 2*var(--cell)) 43.750%,calc(100% - 2*var(--cell)) 50.000%,calc(100% - 2*var(--cell)) 50.000%,calc(100% - 2*var(--cell)) 56.250%,calc(100% - 3*var(--cell)) 56.250%,calc(100% - 3*var(--cell)) 62.500%,calc(100% - 3*var(--cell)) 62.500%,calc(100% - 3*var(--cell)) 68.750%,calc(100% - 2*var(--cell)) 68.750%,calc(100% - 2*var(--cell)) 75.000%,calc(100% - 1*var(--cell)) 75.000%,calc(100% - 1*var(--cell)) 81.250%,calc(100% - 2*var(--cell)) 81.250%,calc(100% - 2*var(--cell)) 87.500%,calc(100% - 2*var(--cell)) 87.500%,calc(100% - 2*var(--cell)) 93.750%,calc(100% - 2*var(--cell)) 93.750%,calc(100% - 2*var(--cell)) 100.000%,0 100%)}
+#tickets .tk-t1{background-image:url(/assets/186cfa9ab495bb40.jpg);background-position:50% 40%}
+#tickets .tk-t2{background-image:url(/assets/741676047d9bbb15.jpg);background-position:60% 60%}
+#tickets .tk-mid{padding:20px 16px 18px 24px;display:flex;flex-direction:column;gap:12px}
+#tickets .tk-fecha{display:flex;align-items:flex-end;gap:12px}
+#tickets .tk-fecha>*{flex:none}
+#tickets .tk-fecha b{font-weight:900;font-size:clamp(44px,5vw,58px);line-height:.78;letter-spacing:-.045em;white-space:nowrap}
+#tickets .tk-fecha span{font:500 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.06em;border-left:1px solid;padding-left:10px}
+#tickets .tk-ticket h3{margin:4px 0 0;font-weight:900;font-size:24px;line-height:1;letter-spacing:-.03em}
+#tickets .tk-meta{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 16px;font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+#tickets .tk-meta dt{opacity:.68}
+#tickets .tk-meta dd{margin:0}
+#tickets .tk-ticket ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35;columns:2;column-gap:16px}
+#tickets .tk-ticket li{position:relative;padding:1px 0 2px 13px;break-inside:avoid}
+#tickets .tk-ticket li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;background:var(--void)}
+#tickets .tk-der{padding:20px 20px 18px 16px;display:flex;flex-direction:column;align-items:flex-start}
+#tickets mark{background:var(--void);color:var(--paper);padding:.16em .45em .12em;font:600 13px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#tickets .tk-unico{font:500 13px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:.16em 0 .12em}
+#tickets .tk-hoy{margin-top:10px;font-weight:900;font-size:46px;line-height:.9;letter-spacing:-.045em;white-space:nowrap}
+#tickets .tk-hoy small{font-size:.4em;letter-spacing:0;margin-right:.25em}
+#tickets .tk-reg{margin:8px 0 0;font-size:14px;line-height:1.35}
+#tickets .tk-reg s{font-weight:700;text-decoration-thickness:2px}
+#tickets .tk-fin{margin-top:auto;padding-top:16px;width:100%}
+#tickets .tk-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;white-space:nowrap;background:var(--void);color:#fff;border:1px solid var(--void);font:600 12px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+#tickets .tk-btn:hover{background:#fff;color:var(--void)}
+#tickets :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#tickets .tk-nota{margin:0;font-size:14px}
+#tickets .tk-jorn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,4vw,48px);margin-top:clamp(32px,4vw,48px)}
+#tickets .tk-jorn article{border-top:1px solid #fff;padding-top:12px}
+#tickets .tk-jorn h3{margin:0;font-weight:900;font-size:24px;line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+#tickets .tk-jorn p{margin:8px 0 0;max-width:56ch}
+#tickets .tk-obra{margin:32px 0 0;font:500 12px/1.6 var(--mono);opacity:.75}
+#tickets .tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1080px){
+#tickets .tk-ticket,#tickets .tk-cab{grid-template-columns:30% minmax(0,1fr) 236px}
+#tickets .tk-cab{grid-template-columns:30% minmax(0,1fr)}}
+@media(max-width:860px){
+#tickets .tk-cab,#tickets .tk-jorn{grid-template-columns:minmax(0,1fr)}
+#tickets .tk-cab p{padding:12px 0 0}
+#tickets .tk-ticket{grid-template-columns:minmax(0,1fr)}
+#tickets .tk-banda{--cell:12px;min-height:0;height:150px;clip-path:polygon(0 0,100% 0,100.000% calc(100% - 1*var(--cell)),96.429% calc(100% - 1*var(--cell)),96.429% calc(100% - 2*var(--cell)),92.857% calc(100% - 2*var(--cell)),92.857% calc(100% - 3*var(--cell)),89.286% calc(100% - 3*var(--cell)),89.286% calc(100% - 2*var(--cell)),85.714% calc(100% - 2*var(--cell)),85.714% calc(100% - 3*var(--cell)),82.143% calc(100% - 3*var(--cell)),82.143% calc(100% - 3*var(--cell)),78.571% calc(100% - 3*var(--cell)),78.571% calc(100% - 3*var(--cell)),75.000% calc(100% - 3*var(--cell)),75.000% calc(100% - 3*var(--cell)),71.429% calc(100% - 3*var(--cell)),71.429% calc(100% - 2*var(--cell)),67.857% calc(100% - 2*var(--cell)),67.857% calc(100% - 1*var(--cell)),64.286% calc(100% - 1*var(--cell)),64.286% calc(100% - 1*var(--cell)),60.714% calc(100% - 1*var(--cell)),60.714% calc(100% - 3*var(--cell)),57.143% calc(100% - 3*var(--cell)),57.143% calc(100% - 3*var(--cell)),53.571% calc(100% - 3*var(--cell)),53.571% calc(100% - 3*var(--cell)),50.000% calc(100% - 3*var(--cell)),50.000% calc(100% - 3*var(--cell)),46.429% calc(100% - 3*var(--cell)),46.429% calc(100% - 3*var(--cell)),42.857% calc(100% - 3*var(--cell)),42.857% calc(100% - 2*var(--cell)),39.286% calc(100% - 2*var(--cell)),39.286% calc(100% - 2*var(--cell)),35.714% calc(100% - 2*var(--cell)),35.714% calc(100% - 2*var(--cell)),32.143% calc(100% - 2*var(--cell)),32.143% calc(100% - 2*var(--cell)),28.571% calc(100% - 2*var(--cell)),28.571% calc(100% - 2*var(--cell)),25.000% calc(100% - 2*var(--cell)),25.000% calc(100% - 3*var(--cell)),21.429% calc(100% - 3*var(--cell)),21.429% calc(100% - 2*var(--cell)),17.857% calc(100% - 2*var(--cell)),17.857% calc(100% - 0*var(--cell)),14.286% calc(100% - 0*var(--cell)),14.286% calc(100% - 0*var(--cell)),10.714% calc(100% - 0*var(--cell)),10.714% calc(100% - 1*var(--cell)),7.143% calc(100% - 1*var(--cell)),7.143% calc(100% - 1*var(--cell)),3.571% calc(100% - 1*var(--cell)),3.571% calc(100% - 1*var(--cell)),0.000% calc(100% - 1*var(--cell)))}
+#tickets .tk-mid{padding:14px 18px 0}
+#tickets .tk-der{padding:16px 18px 18px}
+#tickets .tk-fin{padding-top:14px}}
+@media(max-width:520px){
+#tickets .tk-ticket ul{columns:1}}
+#tickets{--paper:#FFFFFF;padding:0;background:var(--void);color:#fff;font:400 16px/1.5 var(--disp);scroll-margin-top:0}
+#tickets .tk-hoja{padding-top:clamp(72px,6vw,84px)}
+#tickets .tk-mid li{border:0;padding-top:0;padding-bottom:0}
+</style>
 </head>
 <body>
 <header class="bar" data-over="dark"><div class="row"><div class="pill"><a class="ed" href="/es/" aria-label="Bienal Blockchain Punta 2027"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 59.08" fill="currentColor" aria-hidden="true">
   <path d="M 2.97,23.08 C 3.16,22.42 13.07,0.00 28.23,0.00 C 38.34,0.00 43.39,15.06 53.49,18.19 C 63.60,21.22 68.65,2.83 81.79,2.83 C 93.06,2.83 102.36,12.78 103.01,13.42 C 118.36,27.31 118.68,26.17 119.69,27.69 C 119.69,27.69 3.25,27.69 1.07,27.69 C 1.36,26.87 2.97,23.08 2.97,23.08 Z"/>
   <path d="M 0.31,59.08 L 0.31,49.72 L 5.47,49.72 L 5.47,44.57 L 10.63,44.57 L 10.63,39.41 L 15.79,39.41 L 15.79,34.26 L 31.26,34.26 L 31.26,39.41 L 41.57,39.41 L 41.57,44.57 L 46.73,44.57 L 46.73,49.72 L 62.20,49.72 L 62.20,44.57 L 67.36,44.57 L 67.36,39.41 L 98.30,39.41 L 98.30,44.57 L 103.46,44.57 L 103.46,49.72 L 113.77,49.72 L 113.77,54.87 L 118.93,54.87 L 118.93,59.08 L 0.31,59.08 Z"/>
-</svg></a><span class="sep"></span><nav aria-label="Secciones"><a href="/es/#tickets">Entradas</a><a href="/es/#registros">Agenda</a><a href="/es/#esnoes">Quiénes asisten</a><a href="/es/#sede">El lugar</a><a href="/es/#programa">Programa</a><a href="/es/#tesis">La tesis</a><a href="/es/journal/" aria-current="page">Journal</a></nav></div><button class="toggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Índice"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="lang" role="group" aria-label="Idioma"><a href="/journal/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/journal/" lang="es" aria-current="true" data-lang="es">ES</a></div><div class="panel" id="navPanel"><a href="/es/#tickets">Entradas</a><a href="/es/#registros">Agenda</a><a href="/es/#esnoes">Quiénes asisten</a><a href="/es/#sede">El lugar</a><a href="/es/#programa">Programa</a><a href="/es/#tesis">La tesis</a><a href="/es/journal/" aria-current="page">Journal</a></div></div></header>
+</svg></a><span class="sep"></span><nav aria-label="Secciones"><a href="#tickets">Entradas</a><a href="/es/#registros">Agenda</a><a href="/es/#esnoes">Quiénes asisten</a><a href="/es/#sede">El lugar</a><a href="/es/#programa">Programa</a><a href="/es/#tesis">La tesis</a><a href="/es/journal/" aria-current="page">Journal</a></nav></div><button class="toggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Índice"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button><div class="lang" role="group" aria-label="Idioma"><a href="/journal/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/journal/" lang="es" aria-current="true" data-lang="es">ES</a></div><div class="panel" id="navPanel"><a href="#tickets">Entradas</a><a href="/es/#registros">Agenda</a><a href="/es/#esnoes">Quiénes asisten</a><a href="/es/#sede">El lugar</a><a href="/es/#programa">Programa</a><a href="/es/#tesis">La tesis</a><a href="/es/journal/" aria-current="page">Journal</a></div></div></header>
 
 <main><div class="hero" style="background-position:40% 30%"><div class="fields"><div class="pz pzA" style="--pz:#FFFFFF"><canvas aria-hidden="true" data-blob="#FFFFFF" data-mode="grow" data-cell="17" data-fringe-cells="2" data-seed="41.2" data-from=".pz-in"></canvas><div class="pz-in"><p class="eyebrow">Bienal Blockchain Punta 2027</p><h1>Journal</h1></div></div><div class="pz pzB" style="--pz:#12140F"><canvas aria-hidden="true" data-blob="#12140F" data-mode="grow" data-cell="17" data-fringe-cells="2" data-seed="63.1" data-from=".pz-in"></canvas><div class="pz-in"><p class="dek" style="margin-top:0">Notas de la Bienal Blockchain Punta: la edición, la agenda y las preguntas sobre la mesa.</p></div></div></div></div>
 <div class="tintas"><div class="sheet list"><article class="card"><div class="ph"><img src="/prensa/kit/fotos/bienal-punta_maca-vista-aerea.jpg" alt="El Museo de Arte Contemporáneo Atchugarry (MACA), sede del Foro, visto desde el aire."></div><div class="tx"><span class="d">23 de diciembre de 2026</span><h2><a href="/es/journal/primera-edicion/">Punta del Este será sede de la primera <em>Bienal Blockchain</em></a></h2><p>El 5 y 6 de marzo de 2027, la Bienal Blockchain Punta reúne en Punta del Este a inversores, reguladores y a quienes diseñan la infraestructura financiera de la región.</p><span class="cta" aria-hidden="true">Leer</span></div></article></div></div></main>
-<section class="fin"><div class="sheet"><p>Las entradas están a la venta.</p><div><a class="cta cta--w" href="/es/#tickets">Ver las entradas</a><a class="cta cta--l" href="/es/#cierre">Ser sponsor</a><a class="cta cta--l" href="/es/#cierre">Ser speaker</a></div></div></section>
+<section class="tk-entradas" id="tickets" lang="es"><div class="tk-hoja">
+<div class="tk-cab"><h2>Las <em>entradas</em></h2><p>Dos entradas para la primera edición. El General Pass da acceso al Summit del sábado; el Business Pass suma el Foro del viernes.</p></div>
+<article class="tk-ticket"><div class="tk-banda tk-t1"></div>
+<div class="tk-mid"><div class="tk-fecha"><b>06</b><span>Sábado<br>marzo 2027</span></div><h3>General Pass</h3><dl class="tk-meta"><dt>Acceso</dt><dd>Summit</dd><dt>Horario</dt><dd>10:00 a 19:00</dd><dt>Sede</dt><dd>MACA</dd></dl></div>
+<div class="tk-der"><mark>Early Bird</mark><span class="tk-hoy"><small>USD</small>99</span><p class="tk-reg">Precio regular: <s>USD 179</s><br>USD 80 menos</p><div class="tk-fin"><a class="tk-btn" href="https://redtickets.uy/tickets/Bienal-Blockchain-Punta-2027/35866/1" target="_blank" rel="noopener">Comprar en RedTickets<span aria-hidden="true">»</span><span class="tk-sr">: General Pass (se abre en otra pestaña)</span></a></div></div></article>
+<article class="tk-ticket"><div class="tk-banda tk-t2"></div>
+<div class="tk-mid"><div class="tk-fecha"><b>05–06</b><span>Vie y sáb<br>marzo 2027</span></div><h3>Business Pass</h3><dl class="tk-meta"><dt>Acceso</dt><dd>Foro + Summit</dd><dt>Horario</dt><dd>10:00 a 19:00</dd><dt>Sede</dt><dd>MACA</dd></dl><ul><li>Acceso al Foro</li><li>Todo lo del General Pass</li><li>Sala VIP con catering y bebidas</li><li>Networking</li><li>Ingreso prioritario</li><li>Asientos en primeras filas</li><li>Recepción de cierre</li></ul></div>
+<div class="tk-der"><span class="tk-unico">Precio único</span><span class="tk-hoy"><small>USD</small>599</span><div class="tk-fin"><a class="tk-btn" href="https://redtickets.uy/tickets/Bienal-Blockchain-Punta-2027/35866/2" target="_blank" rel="noopener">Comprar en RedTickets<span aria-hidden="true">»</span><span class="tk-sr">: Business Pass (se abre en otra pestaña)</span></a></div></div></article>
+<p class="tk-nota">Precios por persona, en dólares estadounidenses. Edad mínima: 18 años.</p>
+<p class="tk-obra">Tiepolo, La apoteosis de la monarquía española · The Met · CC0<br>Carle Vernet, El triunfo de Emilio Paulo, 1789 · The Met · CC0</p>
+</div></section>
+<section class="fin"><div class="sheet"><p>Estemos en contacto.</p><div><a class="cta cta--w" href="/es/#cierre">Ser sponsor</a><a class="cta cta--l" href="/es/#cierre">Ser speaker</a></div></div></section>
 <footer class="site-foot"><div class="sheet f-dir">
 <div><p class="f-h">La página</p><ul><li><a href="/es/#tickets">Entradas</a></li><li><a href="/es/#registros">Agenda</a></li><li><a href="/es/#esnoes">Quiénes asisten</a></li><li><a href="/es/#sede">El lugar</a></li><li><a href="/es/#programa">Programa</a></li><li><a href="/es/#tesis">La tesis</a></li><li><a href="/es/journal/">Journal</a></li></ul></div>
 <div><p class="f-h">La agenda</p><ul><li><a href="/es/#registros">Stablecoins &amp; Payments</a></li><li><a href="/es/#registros">RWA &amp; Tokenization</a></li><li><a href="/es/#registros">Agentic Finance &amp; Commerce</a></li></ul></div>
