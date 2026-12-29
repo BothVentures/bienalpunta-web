@@ -1619,7 +1619,22 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
 @media(max-width:520px){
 #tickets .tk-ticket ul{columns:1}}
 #tickets{--paper:#FFFFFF;padding:0;background:var(--void);color:#fff;font:400 16px/1.5 var(--disp);scroll-margin-top:0}
-#tickets .tk-hoja{padding-top:clamp(40px,6vw,76px)}
+#tickets .tk-hoja{padding-top:clamp(72px,6vw,84px)}
+
+.buy{ position: fixed; z-index: 19; top: 14px; right: var(--pad); display: flex; align-items: center; gap: .7em;
+  height: 46px; padding: 0 1.25em; border: 1px solid var(--void); background: #FFFFFF; color: var(--void);
+  font-family: var(--mono); font-weight: 600; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap; box-shadow: 0 12px 32px -12px rgba(0,0,0,.5);
+  transition: top .38s var(--ease-out), opacity .2s, visibility .2s, background-color .2s, color .2s; }
+.buy::after{ content: "\00BB"; font-size: 1.15em; line-height: 0; }
+.bar[data-over="light"] ~ .buy{ background: var(--void); color: #FFFFFF; }
+.buy:hover, .bar[data-over="light"] ~ .buy:hover{ background: var(--void); color: #FFFFFF; border-color: #FFFFFF; }
+.buy:focus-visible{ outline: 2px solid var(--void); outline-offset: 3px; box-shadow: 0 0 0 3px #FFFFFF; }
+.buy[data-off="1"]{ opacity: 0; visibility: hidden; }
+@media (max-width: 1439px){ .buy{ top: 74px; } .bar[data-hidden="1"] ~ .buy{ top: 12px; } }
+@media (max-width: 600px){ .buy{ height: 44px; font-size: .7rem; } }
+@media (prefers-reduced-motion: reduce){ .buy{ transition: none; } }
+@media print{ .buy{ display: none; } }
 </style>
 
 <div class="regmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1645,6 +1660,7 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     <div class="lang" id="langSel" role="group" aria-label="Language"><a href="/" lang="en" hreflang="en" data-lang="en" aria-current="true">EN</a><a href="/es/" lang="es" hreflang="es" data-lang="es">ES</a></div>
   </div>
 </header>
+<a class="buy" id="buyFix" href="#tickets">Buy tickets</a>
 
 <main>
 <section class="hero" id="top">
@@ -3053,17 +3069,18 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
     { id: "programa",  t: L.ui.secciones.programa,  n: "05" },
     { id: "tesis",     t: L.ui.secciones.tesis,     n: "—"  }
   ];
+  const TK = { id: "tickets", t: window.BP_LANG === "es" ? "Entradas" : "Tickets", n: "→" };
   const bar = $("bar"), navLinks = $("navLinks"), navPanel = $("navPanel");
   const PS = L.ui.pie.secciones;
   const PANEL = [
-    SECTIONS[0], SECTIONS[1], SECTIONS[2],
+    TK, SECTIONS[0], SECTIONS[1], SECTIONS[2],
     { id: "senal",    t: PS.senal,    n: "04" },
     SECTIONS[3], SECTIONS[4],
     ...L.v063.ways.map((w) => ({ id: w.id, t: L.v063.heroWays[L.v063.ways.indexOf(w)], n: "→" }))
   ];
   const prog = $("prog"), toggle = $("navToggle");
 
-  navLinks.innerHTML = SECTIONS.map((x) =>
+  navLinks.innerHTML = [TK, ...SECTIONS].map((x) =>
     `<a href="#${x.id}" data-sec="${x.id}">${x.t}</a>`).join("") + `<a href="${window.BP_LANG === "es" ? "/es/journal/" : "/journal/"}">Journal</a>`;
   navPanel.innerHTML = PANEL.map((x) =>
     `<a href="#${x.id}" data-sec="${x.id}"><span class="n">${x.n}</span>${x.t}</a>`).join("") + `<a href="${window.BP_LANG === "es" ? "/es/journal/" : "/journal/"}"><span class="n">→</span>Journal</a>`;
@@ -3714,6 +3731,21 @@ footer .f-lock{ padding-bottom: clamp(1.4rem, 3.4vw, 2.2rem); }
   var wantsEs = /^es\b/.test(nav);
   if (!got() && (L === "en" ? wantsEs : !wantsEs)) hint.hidden = false;
   hint.querySelector("button").addEventListener("click", function () { put(L); hint.hidden = true; });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById("buyFix"), t = document.getElementById("tickets"), bar = document.getElementById("bar"), q = 0;
+  function f() {
+    q = 0;
+    var r = t.getBoundingClientRect(), H = innerHeight;
+    var on = r.top < H * .6 && r.bottom > 140, top = innerWidth <= 940 && scrollY < H * .5;
+    b.dataset.off = on || top || bar.dataset.open === "1" ? "1" : "0";
+  }
+  function g() { if (!q) { q = 1; requestAnimationFrame(f); } }
+  addEventListener("scroll", g, { passive: true }); addEventListener("resize", g);
+  new MutationObserver(g).observe(bar, { attributes: true, attributeFilter: ["data-open"] });
+  f();
 })();
 </script>
 <style>
